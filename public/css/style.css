@@ -1,0 +1,49 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.container {
+    width: 50%;
+    background: #fff;
+    margin: auto;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+.tab {
+    display: none;
+}
+
+.step {
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background: #bbbbbb;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.step.active {
+    background: #4CAF50;
+}

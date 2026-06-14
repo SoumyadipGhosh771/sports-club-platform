@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Payment</title>
+
+    <!-- Razorpay Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+ 
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+
+      <input type="hidden" id="athleteId" value="<%= athlete._id %>">
+    
+
+    <div class="bg-white shadow-xl rounded-xl p-10 w-full max-w-md text-center">
+
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">Registration Fee</h1>
+
+        <p class="text-gray-600 text-lg mb-8">Pay securely and complete your athlete registration.</p>
+
+        <div class="text-3xl font-extrabold text-blue-600 mb-6">₹500</div>
+
+        <button id="payBtn"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition transform hover:scale-105 active:scale-95">
+            Pay Now
+        </button>
+
+        <p class="text-gray-400 text-sm mt-6">UPI • Card • Net Banking supported</p>
+    </div>
+
+    <script>
+        document.getElementById("payBtn").onclick = async function () {
+
+            const order = await fetch("/pay/create-order", {
+                method: "POST"
+            }).then(res => res.json());
+
+            const options = {
+                key: "rzp_test_SatkU87nYoTJMh",
+                amount: order.amount,
+                currency: "INR",
+                name: "Sports Registration",
+                description: "Competition Registration Fee",
+                order_id: order.id,
+
+
+
+
+
+
+//             handler: async function (response) {
+
+//         await fetch("/pay/verify", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify({
+//             razorpay_order_id: response.razorpay_order_id,
+//             razorpay_payment_id: response.razorpay_payment_id,
+//             razorpay_signature: response.razorpay_signature,
+//             athleteId: document.getElementById("athleteId").value
+//         })
+//     });
+
+//     sessionStorage.setItem("pay_id", response.razorpay_payment_id);
+
+//     window.location.href = "/pay/success";
+// }
+
+handler: async function (response) {
+    const athleteId = document.getElementById("athleteId").value;
+
+    await fetch("/pay/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            athleteId: athleteId
+        })
+    });
+
+    sessionStorage.setItem("pay_id", response.razorpay_payment_id);
+
+    window.location.href = "/pay/success";
+}
+
+
+
+
+
+
+                // handler: async function (response) {
+                //     // VERIFY PAYMENT
+                //     await fetch("/pay/verify", {
+                //         method: "POST",
+                //         headers: { "Content-Type": "application/json" },
+                //         body: JSON.stringify(response)
+                //     });
+
+                //     // STORE PAYMENT ID FOR RECEIPT DOWNLOAD
+                //     sessionStorage.setItem("pay_id", response.razorpay_payment_id);
+
+                //     // REDIRECT TO SUCCESS PAGE
+                //     window.location.href = "/pay/success";
+                // }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        };
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Payment</title> -->
+
+    <!-- Razorpay Script -->
+    <!-- <script src="https://checkout.razorpay.com/v1/checkout.js"></script> -->
+
+    <!-- Tailwind CDN -->
+    <!-- <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white shadow-xl rounded-xl p-10 w-full max-w-md text-center">
+
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">Registration Fee</h1>
+
+        <p class="text-gray-600 text-lg mb-8">Pay securely and complete your athlete registration.</p>
+
+        <div class="text-3xl font-extrabold text-blue-600 mb-6">₹500</div>
+
+        <button id="payBtn"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition transform hover:scale-105 active:scale-95">
+            Pay Now
+        </button>
+
+        <p class="text-gray-400 text-sm mt-6">UPI • Card • Net Banking supported</p>
+    </div>
+
+    <script>
+        document.getElementById("payBtn").onclick = async function () {
+
+            const order = await fetch("/pay/create-order", {
+                method: "POST"
+            }).then(res => res.json());
+
+            const options = {
+                key: "rzp_test_SatkU87nYoTJMh",
+                amount: order.amount,
+                currency: "INR",
+                name: "Sports Registration",
+                description: "Competition Registration Fee",
+                order_id: order.id,
+
+                handler: async function (response) {
+                    await fetch("/pay/verify", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(response)
+                    });
+
+                    window.location.href = "/pay/success";
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        };
+    </script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<button id="payBtn">Pay Now</button>
+
+<script>
+document.getElementById("payBtn").onclick = async function () {
+    const order = await fetch("/pay/create-order", { method: "POST" })
+        .then(res => res.json());
+
+    const options = {
+        key: "rzp_test_SatkU87nYoTJMh",
+        amount: order.amount,
+        currency: "INR",
+        name: "Sports Registration",
+        description: "Competition Registration Fee",
+        order_id: order.id,
+        handler: async function (response) {
+            // Send payment details to backend for verification
+            await fetch("/payment/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(response)
+            });
+
+            window.location.href = "/payment/success";
+        }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+};
+</script>  -->

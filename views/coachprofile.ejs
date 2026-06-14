@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coach Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded shadow w-full max-w-lg">
+        <h2 class="text-2xl font-bold mb-4">Coach Profile</h2>
+        <form action="/coach/profile/<%= coach._id %>" method="POST" class="space-y-4">
+            <div>
+                <label class="block mb-1 font-semibold">Name</label>
+                <input type="text" value="<%= coach.name %>" disabled class="w-full border p-2 rounded bg-gray-200">
+            </div>
+            <div>
+                <label class="block mb-1 font-semibold">Email</label>
+                <input type="email" value="<%= coach.email %>" disabled class="w-full border p-2 rounded bg-gray-200">
+            </div>
+            <div>
+                <label class="block mb-1 font-semibold">Phone</label>
+                <input type="text" value="<%= coach.phone %>" disabled class="w-full border p-2 rounded bg-gray-200">
+            </div>
+            <div>
+                <label class="block mb-1 font-semibold">Qualifications</label>
+                <input type="text" name="qualifications" value="<%= coach.qualifications %>" class="w-full border p-2 rounded">
+            </div>
+            <div>
+                <label class="block mb-1 font-semibold">Experience (years)</label>
+                <input type="number" name="experience" value="<%= coach.experience %>" class="w-full border p-2 rounded">
+            </div>
+            <div>
+                <label class="block mb-1 font-semibold">Certifications (comma separated)</label>
+                <input type="text" name="certifications" value="<%= coach.certifications.join(", ") %>" class="w-full border p-2 rounded">
+            </div>
+            <!-- <a href="/" 
+   class="mt-4 block bg-gray-700 text-white text-center p-2 rounded hover:bg-gray-800 transition">
+    ← Go to Home -->
+                <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition">
+                 Update Profile 
+            </button>   
+        </form>
+        <a href="/" 
+   class="mt-4 block bg-gray-700 text-white text-center p-2 rounded hover:bg-gray-800 transition">
+    ← Go to Home
+    </a>
+            <!-- <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition">
+                 Update Profile 
+            </button> -->
+        
+         
+
+        
+        <% if (coach.assignedAthletes.length > 0) { %>
+            <div class="mt-6">
+                <h3 class="text-xl font-bold mb-2">Assigned Athletes</h3>
+                <ul class="list-disc pl-5">
+                    <% coach.assignedAthletes.forEach(a => { %>
+                        <li><%= a.name %> - <%= a.email %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

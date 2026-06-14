@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Athlete Registration</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body> 
+
+   
+     <% if (messages && messages.success && messages.success.length > 0) { %>
+        <div id="flashMsg" style="
+            background: #c8f7c5;
+            color: #2c662d;
+            padding: 12px;
+            border-radius: 6px;
+            width: 90%;
+            margin: 10px auto;
+            text-align: center;
+            font-weight: bold;">
+            <%= messages.success %>
+        </div>
+    <% } %> 
+
+     <div class="container">
+        <h2>Athlete Registration Form</h2>
+
+        <form id="regForm" action="/athlete/register" method="POST" enctype="multipart/form-data"> 
+
+        
+              <div class="tab">
+                <h3>Personal Details</h3>
+
+                <label>Name</label>
+                <input type="text" name="name" required>
+
+                <label>Mobile</label>
+                <input type="text" name="mobile" id="mobile" required>
+
+                <label>Email</label>
+                <input type="email" name="email" id="email" required>
+
+                <label>Date of Birth</label>
+                <input type="date" name="dob" id="dob" required>
+
+                <label>Age</label>
+                <input type="text" id="age" readonly>
+            </div>  
+
+           
+              <div class="tab">
+                <h3>Guardian Details</h3>
+
+                <label>Guardian Name</label>
+                <input type="text" name="guardianName" required>
+            </div> 
+
+         
+              <div class="tab">
+                <h3>Address Details</h3>
+
+                <label>Full Address</label>
+                <textarea name="address" required></textarea>
+
+                <label>State</label>
+                <select name="state" required>
+                    <option value="">Select</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                </select>
+            </div> 
+
+            <div class="tab">
+                <h3>Club / Representation</h3>
+
+                <label>Club Name</label>
+                <input type="text" name="clubName" required>
+
+                <label>State Representation</label>
+                <input type="text" name="stateRepresentation" required>
+
+                <label>District</label>
+                <input type="text" name="district" required>
+
+                <label>NOC From Club</label>
+                <input type="file" name="nocClub" accept="application/pdf,image/*" required>
+
+                <label>NOC From State Association</label>
+                <input type="file" name="nocState" accept="application/pdf,image/*" required>
+            </div>
+
+            
+            <div class="tab">
+                <h3>Competition Details</h3>
+
+                <label>Age Group Applied For</label>
+                <input type="text" name="ageGroup" id="ageGroup" readonly required>
+
+                <label>Category / Level</label>
+                <select name="category" required>
+                    <option value="">Select</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <label>Events / Competitions (Multi-select)</label>
+                <select name="events" multiple required>
+                    <option value="100m">100m</option>
+                    <option value="200m">200m</option>
+                    <option value="Long Jump">Long Jump</option>
+                    <option value="High Jump">High Jump</option>
+                    <option value="Relay">Relay</option>
+                </select>
+            </div>
+
+          
+            <div class="tab">
+                <h3>Insurance Details</h3>
+
+                <label>Insurance Provider</label>
+                <input type="text" name="insuranceProvider">
+
+                <label>Policy Number</label>
+                <input type="text" name="policyNumber">
+
+                <label>Valid Till</label>
+                <input type="date" name="validTill" id="validTill">
+
+                <label>Upload Insurance Document</label>
+                <input type="file" name="insuranceDoc" accept="application/pdf,image/*">
+            </div> 
+
+           
+             <div class="tab">
+                <h3>Document Uploads</h3>
+
+                <label>Photo (JPG/PNG, ≤ 1MB)</label>
+                <input type="file" name="photo" accept="image/*" required>
+
+                <label>Aadhaar (PDF ≤ 2MB)</label>
+                <input type="file" name="aadhaar" accept="application/pdf" required>
+
+                <label>Birth Certificate (PDF ≤ 2MB)</label>
+                <input type="file" name="birthCertificate" accept="application/pdf" required>
+            </div> 
+
+            <!-- NEW TAB: Declaration & Consent -->
+<div class="tab">
+    <h3>Declaration & Consent</h3>
+
+    <label>
+        <input type="checkbox" name="detailsCorrect" required>
+        I confirm that all details provided are correct.
+    </label>
+    <br><br>
+
+    <label>
+        <input type="checkbox" name="termsAccepted" required>
+        I agree with the terms and conditions.
+    </label>
+    <br><br>
+
+    <!-- Parent Consent (auto required for age < 18) -->
+    <div id="parentConsentDiv" style="display:none;">
+        <label>
+            <input type="checkbox" id="parentConsent" name="parentConsent">
+            Parent/Guardian consent (Required if age is below 18)
+        </label>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+            
+             <div style="overflow:auto;">
+                <div style="float:right;">
+                    <button type="button" id="prevBtn" onclick="nextPrev(-1)">Previous</button>
+                    <button type="button" id="nextBtn" onclick="nextPrev(1)">Next</button>
+                </div>
+            </div> 
+
+          
+            <div style="text-align:center;margin-top:30px;">
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+                <span class="step"></span>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="/js/form.js"></script>
+
+    <script>
+        
+        setTimeout(() => {
+            const msg = document.getElementById("flashMsg");
+            if (msg) {
+                msg.style.opacity = "0";
+                setTimeout(() => msg.style.display = "none", 800);
+            }
+        }, 3000);
+
+        
+        document.getElementById("dob").addEventListener("change", function () {
+            const dob = new Date(this.value);
+            const diff = Date.now() - dob.getTime();
+            const age = new Date(diff).getUTCFullYear() - 1970;
+
+            document.getElementById("age").value = age;
+
+            
+            let group = "";
+            if (age <= 12) group = "Under 12";
+            else if (age <= 14) group = "Under 14";
+            else if (age <= 16) group = "Under 16";
+            else if (age <= 18) group = "Under 18";
+            else group = "Senior";
+
+            document.getElementById("ageGroup").value = group;
+        });
+
+        
+        document.getElementById("validTill").addEventListener("change", function () {
+            const today = new Date().toISOString().split("T")[0];
+            if (this.value < today) {
+                alert("Insurance expiry date cannot be in the past.");
+                this.value = "";
+            }
+        });
+
+
+
+    document.getElementById("age").addEventListener("change", function () {
+    const age = parseInt(this.value);
+    const div = document.getElementById("parentConsentDiv");
+    const checkbox = document.getElementById("parentConsent");
+
+    if (age < 18) {
+        div.style.display = "block";
+        checkbox.required = true;
+    } else {
+        div.style.display = "none";
+        checkbox.required = false;
+        checkbox.checked = false;
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     </script>
+
+ </body>
+ </html>  
+
+
+
+
+
+
+<!-- 
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Athlete Registration</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>  -->
+
+    <!-- FLASH MESSAGE -->
+<!-- <% if (messages && messages.success && messages.success.length > 0) { %>
+    <div id="flashMsg"style="
+        background: #c8f7c5;
+        color: #2c662d;
+        padding: 12px;
+        border-radius: 6px;
+        width: 90%;
+        margin: 10px auto;
+        text-align: center;
+        font-weight: bold;">
+        <%= messages.success %>
+    </div>
+<% } %>
+
+<div class="container">
+    <h2>Athlete Registration Form</h2>
+
+    <form id="regForm" action="/athlete/register" method="POST" enctype="multipart/form-data">
+
+         STEP 1: PERSONAL DETAILS -->
+        <!-- <div class="tab">
+            <h3>Personal Details</h3>
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Mobile</label>
+            <input type="text" name="mobile" id="mobile" required>
+
+            <label>Email</label>
+            <input type="email" name="email" id="email" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" id="dob" required>
+
+            <label>Age</label>
+            <input type="text" id="age" readonly>
+        </div> --> 
+
+
+        <!-- STEP 2: GUARDIAN -->
+        <!-- <div class="tab">
+            <h3>Guardian Details</h3>
+            <label>Guardian Name</label>
+            <input type="text" name="guardianName" required>
+        </div> -->
+
+
+        <!-- STEP 3: ADDRESS -->
+        <!-- <div class="tab">
+            <h3>Address Details</h3>
+
+            <label>Full Address</label>
+            <textarea name="address" required></textarea> -->
+
+            <!-- <label>State</label>
+            <select name="state" required>
+                <option value="">Select</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Maharashtra">Maharashtra</option>
+            </select>
+        </div> -->
+
+
+        <!-- STEP 4: CLUB -->
+        <!-- <div class="tab">
+            <h3>Club / Competition</h3>
+
+            <label>Club Name</label>
+            <input type="text" name="club">
+
+            <label>Competition</label>
+            <select name="competition" required>
+                <option value="">Select</option>
+                <option value="District Meet">District Meet</option>
+                <option value="State Meet">State Meet</option>
+                <option value="National Meet">National Meet</option>
+            </select>
+        </div> -->
+
+
+        <!-- STEP 5: DOCUMENTS -->
+        <!-- <div class="tab">
+            <h3>Document Uploads</h3>
+
+            <label>Photo (JPG/PNG, ≤ 1MB)</label>
+            <input type="file" name="photo" id="photo" accept="image/*" required>
+
+            <label>Aadhaar (PDF ≤ 2MB)</label>
+            <input type="file" name="aadhaar" accept="application/pdf" required>
+
+            <label>Birth Certificate (PDF ≤ 2MB)</label>
+            <input type="file" name="birthCertificate" accept="application/pdf" required>
+        </div> -->
+
+
+        <!-- Buttons -->
+        <!-- <div style="overflow:auto;">
+            <div style="float:right;">
+                <button type="button" id="prevBtn" onclick="nextPrev(-1)">Previous</button>
+                <button type="button" id="nextBtn" onclick="nextPrev(1)">Next</button>
+            </div>
+        </div>
+
+       
+        <div style="text-align:center;margin-top:30px;">
+            <span class="step"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+        </div>
+
+    </form>
+</div>
+
+<script src="/js/form.js"></script>
+
+<script>
+    
+    setTimeout(() => {
+        const msg = document.getElementById("flashMsg");
+        if (msg) {
+            msg.style.opacity = "0";   
+            setTimeout(() => msg.style.display = "none", 800); 
+        }
+    }, 3000);
+</script>
+
+</body>
+</html> -->

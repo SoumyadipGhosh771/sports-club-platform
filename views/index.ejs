@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SportX Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md px-6 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-600">SPORTX</h1>
+
+        <ul class="hidden md:flex gap-6 text-gray-700 font-medium">
+            <li><a href="/" class="hover:text-blue-600">Home</a></li>
+            <li><a href="/athlete/register" class="hover:text-blue-600">Athlete Register</a></li>
+            <li><a href="/coach/register" class="hover:text-blue-600">Coach Register</a></li>
+            <li><a href="/events" class="hover:text-blue-600">Competitions</a></li>
+            <li><a href="/admin/signup" class="hover:text-blue-600">Admin Signup</a></li> 
+            <!-- <li><a href="/login" class="hover:text-blue-600">Login</a></li> -->
+             <li><a href="/coach/login" class="hover:text-blue-600">Login</a></li>
+              <!-- <li><a href="/pay-now" class="hover:text-blue-600">Pay Registration Fee</a></li>  -->
+               <!-- <li><a  href="/pay-now" class="hover:text-blue-600">Pay Registration Fee</a></li>  -->
+                  
+                
+        </ul>
+
+        <a href="/admin/login" class="px-4 py-2 border-2 border-blue-600 text-blue-600 rounded-md hover:bg-blue-600 hover:text-white">
+            Admin Login
+        </a>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="relative h-[65vh] bg-cover bg-center flex items-center justify-center" 
+        style="background-image: url('https://images.pexels.com/photos/399187/pexels-photo-399187.jpeg');">
+
+        <div class="bg-black bg-opacity-50 p-10 rounded text-center text-white max-w-2xl">
+            <h2 class="text-4xl font-extrabold mb-4">Empowering Athletes & Coaches Nationwide</h2>
+            <p class="text-lg mb-6">Register • Train • Compete • Track • Pay Securely</p>
+
+            <div class="flex justify-center gap-4">
+                <a href="/athlete/register" class="bg-blue-500 hover:bg-blue-600 px-5 py-3 rounded text-white font-medium">Register Athlete</a>
+                <a href="/coach/register" class="border border-white px-5 py-3 rounded font-medium hover:bg-white hover:text-black">Register Coach</a>
+                <a href="/coach/login" class="bg-gray-800 hover:bg-gray-900 px-5 py-3 rounded text-white font-medium">Login</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="py-16 px-6">
+        <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">Core Platform Features</h3>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="bg-white shadow-md p-6 rounded">
+                <h4 class="text-xl font-bold text-blue-600 mb-2">Athlete Registration</h4>
+                <p>Submit personal details, documents & participate in events.</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded">
+                <h4 class="text-xl font-bold text-blue-600 mb-2">Coach Registration</h4>
+                <p>Coaches can register, upload certifications & manage profiles.</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded">
+                <h4 class="text-xl font-bold text-blue-600 mb-2">Competition System</h4>
+                <p>Age & skill-based competitions with auto-filtering for athletes.</p>
+            </div>
+
+            <div class="bg-white shadow-md p-6 rounded">
+                <h4 class="text-xl font-bold text-blue-600 mb-2">Secure Payments</h4>
+                <p>UPI, Card payments & auto-generated receipts via email.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="bg-blue-50 py-16 px-6">
+        <h3 class="text-3xl font-bold text-center mb-10 text-gray-800">How It Works</h3>
+
+        <div class="flex flex-wrap justify-center gap-6 text-center">
+
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">1️⃣ Register</span>
+            </div>
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">2️⃣ OTP Verify</span>
+            </div>
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">3️⃣ Login</span>
+            </div>
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">4️⃣ Join Competitions</span>
+            </div>
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">5️⃣ Pay Fees</span>
+            </div>
+            <div class="bg-white p-6 w-48 shadow rounded">
+                <span class="font-bold text-blue-600 text-xl">6️⃣ Get Receipt</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-10 text-center">
+        <h3 class="text-xl font-bold text-white mb-3">SPORTX MANAGEMENT</h3>
+        <p>© 2026 All Rights Reserved</p>
+
+        <div class="mt-4">
+            <a href="/" class="mx-2 hover:text-white">Home</a>
+            <a href="/athlete/register" class="mx-2 hover:text-white">Athlete Register</a>
+            <a href="/coach/register" class="mx-2 hover:text-white">Coach Register</a>
+            <a href="/competitions" class="mx-2 hover:text-white">Competitions</a>
+        </div>
+    </footer>
+
+</body>
+</html>

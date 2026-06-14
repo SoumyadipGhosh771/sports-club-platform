@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Successful</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white shadow-xl rounded-xl p-10 w-full max-w-lg text-center animate-fadeIn">
+
+        <!-- Success Icon -->
+        <div class="flex justify-center mb-6">
+            <div class="bg-green-100 p-5 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" 
+                     class="h-14 w-14 text-green-600" 
+                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-800">Payment Successful 🎉</h1>
+        <p class="text-gray-600 mt-3 text-lg">Thank you! Your registration is now complete.</p>
+
+        <!-- Receipt Button -->
+        <button onclick="downloadReceipt()"
+            class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg text-lg transition transform hover:scale-105 active:scale-95">
+            Download Receipt
+        </button>
+
+        <!-- Back to Home -->
+        <a href="/" 
+           class="block mt-4 text-blue-500 hover:text-blue-700 font-medium text-sm">
+            Go to Homepage
+        </a>
+
+    </div>
+
+    <script>
+        function downloadReceipt() {
+            const pid = sessionStorage.getItem("pay_id");
+            window.location.href = "/pay/receipt?pid=" + pid;
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+<!-- <h1>Payment Successful 🎉</h1>
+
+<button onclick="downloadReceipt()">Download Receipt</button>
+
+<script>
+function downloadReceipt() {
+    
+     window.location.href = "/pay/receipt";
+     // window.location.href = "/pay/payment/receipt";
+}
+</script> -->
+
+
+
+
+<!-- <h1>Payment Successful 🎉</h1>
+<p>Your registration is complete.</p> -->

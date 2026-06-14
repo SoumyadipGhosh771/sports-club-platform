@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="max-w-xl mx-auto bg-white p-6 mt-10 rounded shadow">
+
+    <h2 class="text-xl font-bold mb-4">Add New Event</h2>
+
+    <form action="/events/add" method="POST">
+
+        <input name="title" placeholder="Title" required class="block w-full p-2 border mb-3">
+
+        <textarea name="description" placeholder="Description" class="block w-full p-2 border mb-3"></textarea>
+
+        <input type="date" name="date" required class="block w-full p-2 border mb-3">
+
+        <input name="venue" placeholder="Venue" required class="block w-full p-2 border mb-3">
+
+        <input type="number" name="registrationFee" placeholder="Registration Fee" class="block w-full p-2 border mb-3">
+
+        <input type="number" name="maxParticipants" placeholder="Max Participants" class="block w-full p-2 border mb-3">
+
+        <button class="bg-blue-600 text-white px-4 py-2">Create Event</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
